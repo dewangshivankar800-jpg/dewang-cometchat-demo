@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "applied_at": "2026-05-28T18:38:48.882Z",
+  "framework": "reactjs",
+  "framework_version": "19.2.6",
+  "experience": 1,
+  "experience_slug": "conversation-list",
+  "placement": "spa-root",
+  "template_version": "1.0.0",
+  "sdk_version": null,
+  "credentials_source": "env",
+  "env_var_prefix": "VITE_",
+  "files_owned": [
+    "src/main.tsx",
+    "src/App.tsx",
+    "src/App.css",
+    "src/cometchat/CometChatSelector.tsx"
+  ],
+  "files_patched": [
+    {
+      "path": "src/index.css",
+      "patch_id": "1/src/index.css"
+    }
+  ],
+  "checksums": {
+    "src/main.tsx": "0d5adcb4c1fb75596a7ce68e4e77388951e40c3c5de9620434eedffba7a14a94",
+    "src/App.tsx": "412ba8ce5e0f87510cb05cae49f92b5ab4e06d00d3ca8a27c87ac64fbb1b3b2d",
+    "src/App.css": "93e7263685b8ff185fc1440152e91f1d6937912f4db1e215ed805336f36a6cbb",
+    "src/cometchat/CometChatSelector.tsx": "70d3fff5beb6d71a9d846fc8dc03de0317beb2b5eea81e7dc93f64dce42ecdb2"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://cometchat.com/schemas/config.json",
+  "version": 1,
+  "appId": "1679295cbdb518cdf",
+  "region": "in",
+  "framework": "reactjs",
+  "envPrefix": "VITE_"
+}

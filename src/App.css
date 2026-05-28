@@ -1,0 +1,99 @@
+/* CometChat layout — IMPORTANT: read this before customizing.
+ *
+ * The CometChat React UI Kit v6 wraps every component in a `<div class="cometchat">`
+ * which does NOT set `height: 100%`. CSS flex with `flex: 1` alone WILL NOT propagate
+ * height through this wrapper, so the message list (which uses `overflow: hidden auto`
+ * + `height: 100%` internally) collapses to content size — disabling scroll and
+ * showing messages from the top instead of bottom-anchored.
+ *
+ * The required workaround is to give EVERY ancestor of `.cometchat-message-list` an
+ * explicit fixed height. That's why this stylesheet sets:
+ *   - #root             → 100vh / 100vw     (anchor the whole layout in the viewport)
+ *   - .conversations-with-messages → height: 100% from #root
+ *   - .conversations-wrapper       → height: 100vh (fixed left panel)
+ *   - .messages-wrapper            → flex: 1 (right panel fills remaining space,
+ *                                     shrinks when side panels like details/search/
+ *                                     threads open alongside it)
+ *
+ * The layout is side-panel-ready: adding a details panel, search panel, or
+ * thread panel alongside the messages wrapper will work without any CSS changes.
+ * The messages-wrapper uses flex: 1 + min-width: 0 so it shrinks automatically
+ * when a sibling side panel is added to the flex container.
+ *
+ * If you customize this layout, every container in the chain from <html> down to
+ * the message list MUST have a resolved height. If you switch to inline styles or
+ * a different parent component, give the chat container a fixed pixel/viewport
+ * height OR measure it with a ResizeObserver and set it imperatively.
+ *
+ * If you see "blank panel where messages should be" or "messages stuck at top
+ * instead of scrolling to bottom", this is the bug. See:
+ * https://www.cometchat.com/docs/ui-kit/react/components-overview
+ */
+#root { width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+.chat-app { display: flex; flex-direction: column; flex: 1; min-height: 0; width: 100%; }
+.dev-user-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--cometchat-border-color-light, #e5e4e7);
+  background: var(--cometchat-background-color-01, #fff);
+  flex-shrink: 0;
+}
+.dev-user-switcher__label { font-size: 0.875rem; color: var(--cometchat-text-color-secondary, #727272); }
+.dev-user-switcher__btn {
+  font: inherit;
+  font-size: 0.875rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--cometchat-border-color-light, #e5e4e7);
+  background: var(--cometchat-background-color-01, #fff);
+  cursor: pointer;
+}
+.dev-user-switcher__btn--active {
+  border-color: var(--cometchat-primary-color, #6852d6);
+  background: var(--cometchat-primary-color, #6852d6);
+  color: #fff;
+}
+.dev-user-switcher__btn:disabled { opacity: 0.6; cursor: wait; }
+.dev-user-switcher__hint {
+  font-size: 0.75rem;
+  color: var(--cometchat-text-color-secondary, #727272);
+  margin-left: auto;
+}
+.conversations-with-messages { flex: 1; min-height: 0; }
+.conversations-with-messages { display: flex; height: 100%; width: 100%; }
+.conversations-wrapper { height: 100%; width: 480px; overflow: hidden; display: flex; flex-direction: column; flex-shrink: 0; }
+.conversations-wrapper > .cometchat,
+.conversations-wrapper > .selector-panel { overflow: hidden; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.selector-panel { height: 100%; width: 100%; }
+.selector-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--cometchat-border-color-light, #e5e4e7);
+  flex-shrink: 0;
+}
+.selector-tabs__btn {
+  flex: 1;
+  font: inherit;
+  font-size: 0.875rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  color: var(--cometchat-text-color-secondary, #727272);
+}
+.selector-tabs__btn--active {
+  background: var(--cometchat-background-color-03, #f5f5f5);
+  color: var(--cometchat-text-color-primary, #141414);
+  font-weight: 500;
+}
+.selector-panel > .cometchat { flex: 1; min-height: 0; }
+.messages-wrapper { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; }
+.empty-conversation { height: 100%; width: 100%; display: flex; justify-content: center; align-items: center; background: var(--cometchat-background-color-03, #F5F5F5); color: var(--cometchat-text-color-secondary, #727272); font: var(--cometchat-font-body-regular, 400 14px Roboto); }
+.cometchat .cometchat-message-composer { border-radius: 0; }
+/* Side panel — used by details, search, threaded messages. Ready to use in Phase B. */
+.side-component-wrapper { display: flex; width: 30%; max-width: 420px; flex-direction: column; flex-shrink: 0; background: var(--cometchat-background-color-01, #FFF); border-left: 1px solid var(--cometchat-border-color-light, #F5F5F5); height: 100%; overflow: hidden; }
